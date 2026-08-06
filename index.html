@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta name=viewport content='width=device-width,initial-scale=1,user-scalable=no'><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:-apple-system}
+.wrap{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.wrap::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;display:flex;align-items:center;justify-content:center;scroll-snap-align:center}
+.card{width:min(360px,92vw);transition:transform .2s}
+.card:active{transform:scale(.98)}
+img{width:100%;border-radius:24px;box-shadow:0 25px 60px rgba(0,0,0,.6);touch-action:none}
+.dots{position:fixed;bottom:24px;width:100%;text-align:center}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#555;margin:4px}.on{background:#fff}
+</style></head><body><div class=wrap id=w><div class=page><div class=card><img src='ticket.jpg'></div></div><div class=page><div class=card><img src='ticket.jpg'></div></div><div class=page><div class=card><img src='ticket.jpg'></div></div><div class=page><div class=card><img src='ticket.jpg'></div></div><div class=page><div class=card><img src='ticket.jpg'></div></div></div><div class=dots id=d></div><script>
+const w=document.getElementById('w'),d=document.getElementById('d');
+for(let i=0;i<5;i++){let s=document.createElement('span');s.className='dot'+(i==0?' on':'');d.appendChild(s)}
+const dots=[...d.children];
+w.addEventListener('scroll',()=>{let i=Math.round(w.scrollLeft/innerWidth);dots.forEach((e,n)=>e.className='dot'+(n==i?' on':''));});
+document.querySelectorAll('img').forEach(img=>{
+let s=1,x=0,y=0,drag=false,ox,oy;
+img.onwheel=e=>{e.preventDefault();s=Math.max(1,Math.min(3,s-e.deltaY*.001));img.style.transform=`translate(${x}px,${y}px) scale(${s})`;};
+img.onpointerdown=e=>{drag=true;ox=e.clientX-x;oy=e.clientY-y;img.setPointerCapture(e.pointerId)}
+img.onpointermove=e=>{if(!drag)return;x=e.clientX-ox;y=e.clientY-oy;img.style.transform=`translate(${x}px,${y}px) scale(${s})`;}
+img.onpointerup=()=>drag=false;
+img.ondblclick=()=>{x=y=0;s=1;img.style.transform='translate(0,0) scale(1)';}
+});
+</script></body></html>
